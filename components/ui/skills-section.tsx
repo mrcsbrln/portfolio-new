@@ -136,9 +136,7 @@ export function SkillsSection() {
                   AI & Automation Workflow
                 </p>
                 <div className="space-y-1.5 text-base text-neutral-400 leading-normal">
-                  <p>
-                    I use AI where it actually helps — not for its own sake.
-                  </p>
+                  <p>Where I use AI day to day:</p>
                   <p>
                     AI-Driven Development: Claude Code as my daily pair
                     programmer for building and refactoring.

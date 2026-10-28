@@ -138,7 +138,7 @@ export default function PrivacyPage() {
             Es werden keine Informationen auf deinem Endgerät gespeichert. Das
             Tracking-Script prüft lediglich, ob du die Messung deaktiviert hast.
             Du kannst der Reichweitenmessung jederzeit widersprechen, indem du
-            in deinem Browser die Einstellung „Do Not Track“ aktivierst – dann
+            in deinem Browser die Einstellung „Do Not Track“ aktivierst. Dann
             werden deine Besuche nicht erfasst. Alternativ verhindern gängige
             Content-Blocker das Laden des Scripts.
           </p>

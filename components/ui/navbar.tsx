@@ -105,7 +105,7 @@ export function Navbar() {
           {/* Logo */}
           <a
             href="/"
-            aria-label="Marcus Hartmann — Home"
+            aria-label="Marcus Hartmann, home"
             className="flex items-baseline gap-0 group"
           >
             <span className="font-mono text-base font-bold tracking-tight text-white select-none">

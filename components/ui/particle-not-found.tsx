@@ -50,7 +50,7 @@ export function ParticleNotFound() {
             404
           </span>
         ) : (
-          "404 — Page not found"
+          "404: Page not found"
         )}
       </h1>
 

@@ -66,33 +66,30 @@ export function AboutSection() {
 
             <div className="flex flex-col gap-4 text-neutral-400 text-base leading-relaxed">
               <p>
-                Pharmacist turned developer. Working in oncology, I kept running
-                into the limits of digitalization in healthcare: for
-                data-protection reasons, a lot still ran on fax machines,
-                printouts and binders. I started building my first small apps
-                with Microsoft Power Apps to move those processes into the
-                digital world — and found out how much I enjoy writing software.
-                So I trained as a frontend developer.
+                Pharmacist turned developer. In the pharmacy, a lot still ran on
+                fax machines, printouts and binders, mostly for data-protection
+                reasons. I started building small Power Apps to get rid of some
+                of that paper, got hooked on writing software and trained as a
+                frontend developer.
               </p>
               <p>
                 <span className="text-white font-medium">What I do: </span>Today
-                I work exclusively on digital and tech topics: websites, a
-                headless CMS migration with Sanity and Next.js, AI integrations
-                and n8n automations, and small custom tools that take real work
-                off people&apos;s plates.
+                I work only on digital topics: websites, a migration from
+                WordPress to Sanity and Next.js, AI integrations, n8n
+                automations and small internal tools for everyday tasks.
               </p>
               <p>
                 <span className="text-white font-medium">How I work:</span>{" "}
-                Close to the people who use what I build — clarifying
-                requirements directly and improving step by step, from the first
-                idea to deployment. Claude Code is my daily pair programmer;
-                architecture and code quality stay my call.
+                I work directly with the people who use what I build. We figure
+                out what they actually need, I ship a first version quickly and
+                improve it from there. Claude Code is my daily pair programmer.
+                Architecture and code quality are my responsibility.
               </p>
               <p>
-                <span className="text-white font-medium">The X-Factor: </span>I
-                speak both languages — the domain side and the tech side.
-                Combined with a pharmacist&apos;s analytical, careful mindset,
-                that turns everyday friction into reliable software.
+                <span className="text-white font-medium">Background: </span>I
+                know both sides. I spent years in pharmacy work, so I understand
+                the processes I&apos;m building for. And pharmacy taught me to be
+                careful: small mistakes there have real consequences.
               </p>
             </div>
 

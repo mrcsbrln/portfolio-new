@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "Frontend Developer | Marcus Hartmann",
   description: "Frontend Developer from Berlin",
   openGraph: {
-    title: "Marcus Hartmann — Frontend Developer",
+    title: "Marcus Hartmann | Frontend Developer",
     description: "Frontend Developer from Berlin",
     url: "https://marcus-hartmann.net",
     siteName: "Marcus Hartmann",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: "https://marcus-hartmann.net/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Marcus Hartmann — Frontend Developer",
+        alt: "Marcus Hartmann | Frontend Developer",
       },
     ],
     locale: "de_DE",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marcus Hartmann — Frontend Developer",
+    title: "Marcus Hartmann | Frontend Developer",
     description: "Frontend Developer from Berlin",
     images: ["https://marcus-hartmann.net/og-image.png"],
   },

@@ -3,6 +3,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { motion } from "framer-motion";
 import { projects, type Project, type Tech } from "@/lib/projects";
+import { ArrowUpRight } from "@/components/ui/arrow-up-right";
 import { LayoutGrid, type LayoutGridCard } from "@/components/ui/layout-grid";
 import {
   IconAngular,
@@ -90,7 +91,7 @@ function ProjectDetails({ project }: { project: Project }) {
             rel="noopener noreferrer"
             className={linkClassName}
           >
-            GitHub ↗
+            GitHub <ArrowUpRight />
           </a>
         )}
         {project.live && (
@@ -100,7 +101,7 @@ function ProjectDetails({ project }: { project: Project }) {
             rel="noopener noreferrer"
             className={linkClassName}
           >
-            Live ↗
+            Live <ArrowUpRight />
           </a>
         )}
       </div>

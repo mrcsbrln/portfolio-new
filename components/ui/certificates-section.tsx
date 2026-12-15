@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "@/components/ui/arrow-up-right";
 import { certificates, type Certificate } from "@/lib/certificates";
 
 // --- Animation variants ---
@@ -76,7 +77,7 @@ function CertificateRow({
           aria-hidden="true"
           className="justify-self-end pt-1 text-neutral-600 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white md:pt-0"
         >
-          ↗
+          <ArrowUpRight />
         </span>
 
         {/* Line growing along the bottom border on hover */}
@@ -213,7 +214,7 @@ export function CertificatesSection() {
                     rel="noopener noreferrer"
                     className="hidden shrink-0 font-mono text-xs tracking-widest uppercase text-neutral-400 transition-colors hover:text-white sm:block"
                   >
-                    Open in new tab ↗
+                    Open in new tab <ArrowUpRight />
                   </a>
                   <a
                     href={current.src}
@@ -222,7 +223,7 @@ export function CertificatesSection() {
                     aria-label="Open in new tab"
                     className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/30 text-sm text-white/80 transition-colors hover:border-white hover:text-white sm:hidden"
                   >
-                    ↗
+                    <ArrowUpRight />
                   </a>
                   <button
                     ref={closeRef}

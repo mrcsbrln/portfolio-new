@@ -4,7 +4,10 @@ export type ContactPayload = {
   message: string;
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// One plain address only: no spaces, control chars or the characters that
+// would let a value turn into a display name or address list in a mail header
+const ADDR_PART = String.raw`[^\s@,;:<>"()[\]\\\x00-\x1f\x7f]+`;
+const EMAIL_RE = new RegExp(`^${ADDR_PART}@${ADDR_PART}\\.${ADDR_PART}$`);
 
 export const CONTACT_LIMITS = { name: 200, email: 320, message: 5000 };
 

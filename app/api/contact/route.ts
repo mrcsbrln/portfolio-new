@@ -18,10 +18,57 @@ function createTransport() {
   });
 }
 
-// Header values must stay on one line
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
+// Header values must stay on one line and free of control characters
+const oneLine = (s: string) => s.replace(/[\x00-\x1f\x7f]+/g, " ");
+
+// Per-IP limit, kept in memory only (single container): 5 mails per 15 min.
+// Entries are dropped once their window has passed.
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  for (const [key, entry] of hits) {
+    if (entry.resetAt <= now) hits.delete(key);
+  }
+  const entry = hits.get(ip);
+  if (!entry) {
+    hits.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > MAX_PER_WINDOW;
+}
+
+// Coolify's proxy (Traefik) sets X-Forwarded-For. Use the last entry: it is
+// the one our proxy added, earlier entries can be forged by the client.
+function clientIp(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return forwarded?.split(",").at(-1)?.trim() || "unknown";
+}
+
+// Browsers always send Origin on cross-site POSTs; only accept our own host
+function isForeignOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
 
 export async function POST(request: Request) {
+  if (isForeignOrigin(request)) {
+    return Response.json({ error: "forbidden" }, { status: 403 });
+  }
+  if (isRateLimited(clientIp(request))) {
+    return Response.json({ error: "rate_limited" }, { status: 429 });
+  }
+
   const transport = createTransport();
   if (!transport) {
     console.error("SMTP_HOST, SMTP_USER or SMTP_PASS is not set");

@@ -91,6 +91,14 @@ export default function PrivacyPage() {
             Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an der
             Beantwortung von Anfragen).
           </p>
+          <p>
+            Zum Schutz vor Missbrauch wird deine IP-Adresse beim Absenden für
+            höchstens 15&nbsp;Minuten im Arbeitsspeicher des Servers
+            vorgehalten, um die Anzahl der Nachrichten pro Absender zu
+            begrenzen. Sie wird nicht dauerhaft gespeichert und danach
+            automatisch verworfen. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1
+            lit.&nbsp;f DSGVO (berechtigtes Interesse an der Abwehr von Spam).
+          </p>
         </section>
 
         <section className="space-y-2">

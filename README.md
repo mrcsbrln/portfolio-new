@@ -29,8 +29,30 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment (Hetzner + Coolify)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js runs as a Node server (`output: "standalone"`). The `Dockerfile` builds
+it and starts `node server.js` on port 3000.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In Coolify: new resource from this Git repo, build pack **Dockerfile**, port **3000**.
+
+| Variable | Kind | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_N8N_WEBHOOK_URL` | Build Variable | Chat widget workflow |
+| `NEXT_PUBLIC_UMAMI_URL` | Build Variable | Umami instance |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Build Variable | Umami website id |
+| `SMTP_HOST` | Runtime | `mail.your-server.de` (Hetzner Webhosting) |
+| `SMTP_PORT` | Runtime | `587` (STARTTLS, default) or `465` |
+| `SMTP_USER` | Runtime | Mailbox login, e.g. `info@marcus-hartmann.net` (also the sender) |
+| `SMTP_PASS` | Runtime | Mailbox password |
+| `CONTACT_TO` | Runtime, optional | Recipient, defaults to `SMTP_USER` |
+
+`NEXT_PUBLIC_*` values are inlined into the browser bundle at build time; the
+SMTP values are read by the server on each request.
+
+### Contact form
+
+The form posts to `app/api/contact/route.ts`, which validates the input, drops
+honeypot hits and sends the message via SMTP from the own mailbox, with the
+visitor's address as Reply-To. If SMTP is not configured the route answers 503
+and the form shows its error message.

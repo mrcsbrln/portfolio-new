@@ -1,0 +1,12 @@
+.git
+.next
+out
+node_modules
+.env*
+.claude
+.impeccable
+.playwright-mcp
+.superpowers
+docs
+*.md
+!README.md

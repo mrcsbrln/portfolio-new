@@ -51,25 +51,25 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="font-medium text-white">2. Hosting</h2>
           <p>
-            Diese Website wird gehostet von ALL-INKL.COM – Neue Medien Münnich,
-            Hauptstraße 68, 02742 Friedersdorf. Beim Aufruf der Website werden
-            durch den Hoster automatisch Server-Logfiles erfasst (z.&nbsp;B.
-            IP-Adresse, Browsertyp, aufgerufene Seite, Datum und Uhrzeit). Diese
-            Daten sind technisch notwendig zur Bereitstellung der Website und
-            werden nicht mit anderen Datenquellen zusammengeführt. Die
-            IP-Adresse wird dabei gekürzt gespeichert (die letzten beiden Blöcke
-            werden entfernt), die Logfiles werden nach 7&nbsp;Tagen gelöscht.
-            Aus den gekürzten Logfiles erstellt der Hoster anonyme
-            Zugriffsstatistiken. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1
-            lit.&nbsp;f DSGVO (berechtigtes Interesse am stabilen Betrieb der
-            Website). Die Datenschutzerklärung von ALL-INKL.COM findest du unter{" "}
+            Diese Website wird auf einem Server der Hetzner Online GmbH,
+            Industriestr.&nbsp;25, 91710 Gunzenhausen, in einem Rechenzentrum in
+            Deutschland betrieben. Hetzner stellt dabei nur die
+            Server-Infrastruktur bereit; den Server selbst betreibe ich. Mit
+            Hetzner besteht ein Vertrag zur Auftragsverarbeitung nach
+            Art.&nbsp;28 DSGVO. Beim Aufruf der Website wird deine IP-Adresse
+            technisch verarbeitet, damit die Seite an deinen Browser
+            ausgeliefert werden kann. Zugriffs-Logfiles werden dabei nicht
+            gespeichert. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f
+            DSGVO (berechtigtes Interesse an der Bereitstellung und dem stabilen
+            Betrieb der Website). Die Datenschutzhinweise von Hetzner findest du
+            unter{" "}
             <a
-              href="https://all-inkl.com/datenschutzinformationen/"
+              href="https://www.hetzner.com/de/legal/privacy-policy/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white underline underline-offset-2 hover:opacity-70 transition-opacity"
             >
-              all-inkl.com/datenschutzinformationen
+              hetzner.com/de/legal/privacy-policy
             </a>
             .
           </p>
@@ -79,14 +79,17 @@ export default function PrivacyPage() {
           <h2 className="font-medium text-white">3. Kontaktformular</h2>
           <p>
             Wenn du das Kontaktformular nutzt, werden dein Name, deine
-            E-Mail-Adresse und deine Nachricht an einen PHP-Mailversand-Dienst
-            auf meinem Server übermittelt und ausschließlich zur Bearbeitung
-            deiner Anfrage verwendet. Die Daten werden nicht an Dritte
-            weitergegeben und nach Abschluss der Kommunikation gelöscht, sofern
-            keine gesetzlichen Aufbewahrungspflichten bestehen. Rechtsgrundlage
-            ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertragsanbahnung)
-            bzw. Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes
-            Interesse an der Beantwortung von Anfragen).
+            E-Mail-Adresse und deine Nachricht per verschlüsselter
+            HTTPS-Verbindung an den Server dieser Website übermittelt und von
+            dort verschlüsselt als E-Mail an mein Postfach weitergeleitet, das
+            ebenfalls bei der Hetzner Online GmbH in Deutschland liegt. Die
+            Daten werden ausschließlich zur Bearbeitung deiner Anfrage
+            verwendet, nicht an Dritte weitergegeben und nach Abschluss der
+            Kommunikation gelöscht, sofern keine gesetzlichen
+            Aufbewahrungspflichten bestehen. Rechtsgrundlage ist Art.&nbsp;6
+            Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertragsanbahnung) bzw. Art.&nbsp;6
+            Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an der
+            Beantwortung von Anfragen).
           </p>
         </section>
 

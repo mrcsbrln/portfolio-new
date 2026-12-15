@@ -2,23 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { validateContact } from "@/lib/contact";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-const CONTACT_ENDPOINT = "https://marcus-hartmann.net/sendMail.php";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validate(name: string, email: string, message: string) {
-  return {
-    name: name.trim().length < 2 ? "Please enter your name." : "",
-    email: !EMAIL_RE.test(email) ? "Please enter a valid email address." : "",
-    message:
-      message.trim().length < 10
-        ? "Please enter a message (min. 10 characters)."
-        : "",
-  };
-}
+// Server route that sends the form as an email (app/api/contact)
+const CONTACT_ENDPOINT = "/api/contact";
 
 const sectionVariants = {
   hidden: { opacity: 0, x: 16 },
@@ -34,6 +23,8 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [privacy, setPrivacy] = useState(false);
+  // Honeypot: hidden from people, bots tend to fill it; the API route drops those
+  const [website, setWebsite] = useState("");
   const [touched, setTouched] = useState({
     name: false,
     email: false,
@@ -43,7 +34,7 @@ export function ContactSection() {
   const [messageFocused, setMessageFocused] = useState(false);
   const [status, setStatus] = useState<FormState>("idle");
 
-  const errors = validate(name, email, message);
+  const errors = validateContact({ name, email, message });
   const isValid = !errors.name && !errors.email && !errors.message && privacy;
 
   function touch(field: keyof typeof touched) {
@@ -60,7 +51,7 @@ export function ContactSection() {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website }),
       });
 
       if (res.ok) {
@@ -130,6 +121,16 @@ export function ContactSection() {
             viewport={{ once: true }}
           >
             <form onSubmit={handleSubmit} className="flex flex-col">
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               {/* Name */}
               <div className="border-b border-neutral-700 pb-6 pt-0">
                 <label className="block text-base font-bold tracking-tight text-white mb-3">

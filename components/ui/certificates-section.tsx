@@ -22,6 +22,13 @@ const rowVariants = {
   },
 };
 
+// Own PDFs open in the overlay. External verification pages usually forbid
+// framing (Developer Akademie sends frame-ancestors 'self'), so they open in
+// a new tab instead.
+function isEmbeddable(certificate: Certificate) {
+  return certificate.src.endsWith(".pdf");
+}
+
 // --- Components ---
 
 function CertificateRow({
@@ -35,54 +42,75 @@ function CertificateRow({
   onOpen: () => void;
   buttonRef: (el: HTMLButtonElement | null) => void;
 }) {
+  const className =
+    "group relative grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-2 border-b border-white/10 py-6 text-left outline-none transition-colors duration-300 hover:bg-white/[0.03] focus-visible:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white md:grid-cols-[3rem_1fr_16rem_6rem_2rem] md:items-center md:px-2";
+
+  const content = (
+    <>
+      <span className="font-mono text-xs text-neutral-600 transition-colors duration-300 group-hover:text-neutral-400 md:pt-0 pt-1">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <span className="min-w-0">
+        <span className="block text-base md:text-lg font-medium tracking-tight text-neutral-200 transition-colors duration-300 group-hover:text-white">
+          {certificate.title}
+        </span>
+        {certificate.detail && (
+          <span className="mt-1 block text-sm text-neutral-500">
+            {certificate.detail}
+          </span>
+        )}
+        {/* Issuer and date move below the title on small screens */}
+        <span className="mt-2 flex flex-wrap gap-x-3 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-500 md:hidden">
+          <span>{certificate.issuer}</span>
+          <span className="text-neutral-700">/</span>
+          <span>{certificate.date}</span>
+        </span>
+      </span>
+
+      <span className="hidden font-mono text-xs tracking-widest uppercase text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
+        {certificate.issuer}
+      </span>
+
+      <span className="hidden font-mono text-xs text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
+        {certificate.date}
+      </span>
+
+      <span
+        aria-hidden="true"
+        className="justify-self-end pt-1 text-neutral-600 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white md:pt-0"
+      >
+        <ArrowUpRight />
+      </span>
+
+      {/* Line growing along the bottom border on hover */}
+      <span className="absolute -bottom-px left-0 h-px w-0 bg-white transition-all duration-500 ease-out group-hover:w-full group-focus-visible:w-full" />
+    </>
+  );
+
   return (
     <motion.li variants={rowVariants}>
-      <button
-        ref={buttonRef}
-        onClick={onOpen}
-        aria-haspopup="dialog"
-        aria-label={`${certificate.title} – show certificate`}
-        className="group relative grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-2 border-b border-white/10 py-6 text-left outline-none transition-colors duration-300 hover:bg-white/[0.03] focus-visible:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-white md:grid-cols-[3rem_1fr_16rem_6rem_2rem] md:items-center md:px-2"
-      >
-        <span className="font-mono text-xs text-neutral-600 transition-colors duration-300 group-hover:text-neutral-400 md:pt-0 pt-1">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <span className="min-w-0">
-          <span className="block text-base md:text-lg font-medium tracking-tight text-neutral-200 transition-colors duration-300 group-hover:text-white">
-            {certificate.title}
-          </span>
-          {certificate.detail && (
-            <span className="mt-1 block text-sm text-neutral-500">
-              {certificate.detail}
-            </span>
-          )}
-          {/* Issuer and date move below the title on small screens */}
-          <span className="mt-2 flex flex-wrap gap-x-3 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-500 md:hidden">
-            <span>{certificate.issuer}</span>
-            <span className="text-neutral-700">/</span>
-            <span>{certificate.date}</span>
-          </span>
-        </span>
-
-        <span className="hidden font-mono text-xs tracking-widest uppercase text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
-          {certificate.issuer}
-        </span>
-
-        <span className="hidden font-mono text-xs text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
-          {certificate.date}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="justify-self-end pt-1 text-neutral-600 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white md:pt-0"
+      {isEmbeddable(certificate) ? (
+        <button
+          ref={buttonRef}
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          aria-label={`${certificate.title} – show certificate`}
+          className={className}
         >
-          <ArrowUpRight />
-        </span>
-
-        {/* Line growing along the bottom border on hover */}
-        <span className="absolute -bottom-px left-0 h-px w-0 bg-white transition-all duration-500 ease-out group-hover:w-full group-focus-visible:w-full" />
-      </button>
+          {content}
+        </button>
+      ) : (
+        <a
+          href={certificate.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${certificate.title} – open verification page in new tab`}
+          className={className}
+        >
+          {content}
+        </a>
+      )}
     </motion.li>
   );
 }

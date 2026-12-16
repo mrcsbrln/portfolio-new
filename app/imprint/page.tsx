@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Imprint | Marcus Hartmann",
 };
@@ -5,7 +7,7 @@ export const metadata = {
 export default function ImprintPage() {
   return (
     <main className="flex-1 mx-auto max-w-360 px-6 pt-32 pb-24">
-      <a
+      <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm text-neutral-400
                    hover:text-white transition-colors duration-200 mb-10 group"
@@ -24,7 +26,7 @@ export default function ImprintPage() {
           <path d="M19 12H5M12 5l-7 7 7 7" />
         </svg>
         Back
-      </a>
+      </Link>
       <h1 className="font-mono text-2xl font-bold tracking-tight text-white mb-8">
         Impressum
       </h1>

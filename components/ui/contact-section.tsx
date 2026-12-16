@@ -93,7 +93,7 @@ export function ContactSection() {
             className="flex flex-col"
           >
             <h2 className="text-5xl md:text-8xl font-bold tracking-tighter text-white mb-6 leading-tight">
-              Let's<br></br> connect
+              Let’s<br></br> connect
             </h2>
             <p className="text-4xl font-medium text-neutral-400 mb-4">
               Got a problem to solve?
@@ -108,7 +108,7 @@ export function ContactSection() {
                 href="mailto:info@marcus-hartmann.net"
                 className="text-white underline underline-offset-4 hover:text-neutral-300 transition-colors duration-200"
               >
-                Let's talk!
+                Let’s talk!
               </a>
             </p>
           </motion.div>
@@ -134,7 +134,7 @@ export function ContactSection() {
               {/* Name */}
               <div className="border-b border-neutral-700 pb-6 pt-0">
                 <label className="block text-base font-bold tracking-tight text-white mb-3">
-                  What's your name?
+                  What’s your name?
                 </label>
                 <input
                   type="text"
@@ -154,7 +154,7 @@ export function ContactSection() {
               {/* Email */}
               <div className="border-b border-neutral-700 py-6">
                 <label className="block text-base font-bold tracking-tight text-white mb-3">
-                  What's your email?
+                  What’s your email?
                 </label>
                 <input
                   type="email"
@@ -246,7 +246,7 @@ export function ContactSection() {
                     )}
                   </div>
                   <span className="text-xs text-neutral-400 leading-relaxed">
-                    I've read the{" "}
+                    I’ve read the{" "}
                     <a
                       href="/privacy"
                       className="text-white underline underline-offset-2 hover:text-neutral-300 transition-colors duration-200"

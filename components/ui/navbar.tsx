@@ -7,6 +7,7 @@ import {
   animate,
   AnimatePresence,
 } from "framer-motion";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -103,7 +104,7 @@ export function Navbar() {
       <div className="relative mx-auto max-w-360 px-6 py-5">
         <nav className="flex items-center justify-between">
           {/* Logo */}
-          <a
+          <Link
             href="/"
             aria-label="Marcus Hartmann, home"
             className="flex items-baseline gap-0 group"
@@ -114,7 +115,7 @@ export function Navbar() {
             <span className="font-mono text-base font-bold text-neutral-500 select-none animate-[cursor-blink_1.1s_step-end_infinite]">
               _
             </span>
-          </a>
+          </Link>
 
           {/* Desktop nav links + social icons */}
           <ul className="hidden md:flex items-center gap-7 sm:gap-9">
@@ -129,7 +130,7 @@ export function Navbar() {
                   ease: "easeOut",
                 }}
               >
-                <a
+                <Link
                   href={item.href}
                   className="relative text-sm font-medium text-neutral-400
                              hover:text-white
@@ -140,7 +141,7 @@ export function Navbar() {
                     className="absolute -bottom-px left-0 h-px w-0 bg-white
                                transition-all duration-300 ease-out group-hover:w-full"
                   />
-                </a>
+                </Link>
               </motion.li>
             ))}
 
@@ -226,7 +227,7 @@ export function Navbar() {
             <ul className="flex flex-col mx-auto max-w-360 px-6 py-6 gap-6">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     className="block font-mono text-sm tracking-widest uppercase
@@ -235,7 +236,7 @@ export function Navbar() {
                                transition-colors duration-200"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="flex items-center gap-5 pt-2 border-t border-neutral-800/60">

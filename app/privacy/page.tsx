@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Datenschutz | Marcus Hartmann",
 };
@@ -5,7 +7,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <main className="flex-1 mx-auto max-w-360 px-6 pt-32 pb-24">
-      <a
+      <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm text-neutral-400
                    hover:text-white transition-colors duration-200 mb-10 group"
@@ -24,7 +26,7 @@ export default function PrivacyPage() {
           <path d="M19 12H5M12 5l-7 7 7 7" />
         </svg>
         Back
-      </a>
+      </Link>
       <h1 className="font-mono text-2xl font-bold tracking-tight text-white mb-8">
         Datenschutzerklärung
       </h1>
@@ -158,7 +160,7 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="font-medium text-white">6. Schriftarten</h2>
           <p>
-            Diese Website verwendet die Schriftart „Geist" von Vercel. Die
+            Diese Website verwendet die Schriftart „Geist“ von Vercel. Die
             Schriftdateien werden beim Build-Prozess heruntergeladen und auf dem
             eigenen Server ausgeliefert. Für die Schriftarten findet keine
             Verbindung zu externen Servern statt.

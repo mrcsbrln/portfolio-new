@@ -34,9 +34,9 @@ export default function PrivacyPage() {
           <p>
             Marcus Hartmann
             <br />
-            Liegnitzer Str. 16
+            Chodowieckistr. 25
             <br />
-            10999 Berlin
+            10405 Berlin
             <br />
             E-Mail:{" "}
             <a

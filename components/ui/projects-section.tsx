@@ -86,36 +86,35 @@ function ProjectBody({ project }: { project: Project }) {
       <p className="max-w-xl text-base leading-relaxed text-neutral-300">
         {project.description}
       </p>
-      <ul
-        aria-label="Tech stack"
-        className="mt-4 flex flex-wrap items-center gap-4"
-      >
-        {project.tags.map((tech) => {
-          const Icon = techIcons[tech];
-          return (
-            <li key={tech} title={tech}>
-              <Icon
-                aria-hidden
-                className="h-6 w-6 brightness-0 invert opacity-70 transition-opacity duration-200 hover:opacity-100"
-              />
-              <span className="sr-only">{tech}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-6 flex items-center gap-7">
-        <ProjectLink
-          href={project.live}
-          label={`${project.name}: Live (opens in new tab)`}
-        >
-          Live
-        </ProjectLink>
-        <ProjectLink
-          href={project.github}
-          label={`${project.name}: GitHub (opens in new tab)`}
-        >
-          GitHub
-        </ProjectLink>
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <ul aria-label="Tech stack" className="flex items-center gap-3">
+          {project.tags.map((tech) => {
+            const Icon = techIcons[tech];
+            return (
+              <li key={tech} title={tech}>
+                <Icon
+                  aria-hidden
+                  className="h-6 w-6 brightness-0 invert opacity-70 transition-opacity duration-200 hover:opacity-100"
+                />
+                <span className="sr-only">{tech}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="ml-auto flex items-center gap-5">
+          <ProjectLink
+            href={project.live}
+            label={`${project.name}: Live (opens in new tab)`}
+          >
+            Live
+          </ProjectLink>
+          <ProjectLink
+            href={project.github}
+            label={`${project.name}: GitHub (opens in new tab)`}
+          >
+            GitHub
+          </ProjectLink>
+        </div>
       </div>
     </>
   );
@@ -161,7 +160,7 @@ function ProjectShowcase() {
                   aria-controls={`${id}-details-${i}`}
                   onClick={() => setActive(i)}
                   className={cn(
-                    "group grid w-full grid-cols-[3rem_1fr_auto] items-center py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-white",
+                    "group grid w-full grid-cols-[3rem_1fr_auto] items-center py-4.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-white",
                     open ? "cursor-default" : "cursor-pointer",
                   )}
                 >
@@ -213,7 +212,7 @@ function ProjectShowcase() {
               >
                 <div className="overflow-hidden">
                   {/* Fits the longest description, so nothing below moves */}
-                  <div className="min-h-[15rem] pb-6 pl-12 pr-6 xl:min-h-[11.75rem]">
+                  <div className="min-h-[12rem] pb-5 pl-12 xl:min-h-[9rem]">
                     <ProjectBody project={project} />
                   </div>
                 </div>

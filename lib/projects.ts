@@ -15,6 +15,8 @@ export type Project = {
   github: string;
   live: string;
   image: string;
+  // Light interface, dimmed slightly on the dark page
+  lightImage?: boolean;
 };
 
 export const projects: Project[] = [
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     github: "https://github.com/mrcsbrln/join-issue-collector",
     live: "https://join.marcus-hartmann.net/",
     image: "/images/projects/join.webp",
+    lightImage: true,
   },
   {
     name: "Printforge",
@@ -35,6 +38,7 @@ export const projects: Project[] = [
     github: "https://github.com/mrcsbrln/printforge",
     live: "https://printforge.marcus-hartmann.net/",
     image: "/images/projects/printforge.png",
+    lightImage: true,
   },
   {
     name: "E-Commerce",

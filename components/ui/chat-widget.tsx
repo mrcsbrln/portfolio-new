@@ -28,7 +28,6 @@ export function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [bottomOffset, setBottomOffset] = useState(16);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const manuallyClosed = useRef(false);
   const sessionId = useRef<string | null>(null);
 
   // Keep widget above the footer when it becomes visible
@@ -52,24 +51,6 @@ export function ChatWidget() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
-
-  // On desktop (≥768px): open once the hero section has scrolled out of view
-  useEffect(() => {
-    if (!window.matchMedia("(min-width: 768px)").matches) return;
-
-    const hero = document.getElementById("hero");
-    if (!hero) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting && !manuallyClosed.current) setIsOpen(true);
-      },
-      { threshold: 0 },
-    );
-
-    observer.observe(hero);
-    return () => observer.disconnect();
   }, []);
 
   // Scroll to bottom on every new message
@@ -158,10 +139,7 @@ export function ChatWidget() {
                 <p className="text-[10px] text-[#666] mt-0.5">● Bereit</p>
               </div>
               <button
-                onClick={() => {
-                  manuallyClosed.current = true;
-                  setIsOpen(false);
-                }}
+                onClick={() => setIsOpen(false)}
                 aria-label="Chat schließen"
                 className="w-6 h-6 flex items-center justify-center rounded border border-[#2a2a2a] text-[#666] hover:text-[#aaa] transition-colors text-xs cursor-pointer"
               >

@@ -6,13 +6,7 @@ export type Tech =
   | "Mistral AI"
   | "SQLite"
   | "Tailwind"
-  | "Prisma"
-  | "Angular"
-  | "Firebase"
-  | "JavaScript"
-  | "HTML"
-  | "CSS"
-  | "REST API";
+  | "Prisma";
 
 export type Project = {
   name: string;
@@ -59,32 +53,5 @@ export const projects: Project[] = [
     github: "https://github.com/mrcsbrln/coinpulse",
     live: "https://coinpulse.marcus-hartmann.net/",
     image: "/images/projects/coinpulse.png",
-  },
-  {
-    name: "DA Bubble",
-    description:
-      "A Slack Clone for team communication and collaboration with its intuitive interface, real-time messaging, and robust channel organization.",
-    tags: ["Angular", "TypeScript", "Firebase"],
-    github: "https://github.com/DanieleDona1/DABubble",
-    live: "https://dabubble.marcus-hartmann.net/",
-    image: "/images/projects/da-bubble.webp",
-  },
-  {
-    name: "El Pollo Loco",
-    description:
-      "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    github: "https://github.com/mrcsbrln/el_pollo_loco",
-    live: "https://elpolloloco.marcus-hartmann.net/",
-    image: "/images/projects/el-pollo-loco.webp",
-  },
-  {
-    name: "NgMovie",
-    description:
-      "An Angular-based webpage that retrieves movie data via The Movie Database (TMDB) API.",
-    tags: ["Angular", "TypeScript", "REST API"],
-    github: "https://github.com/mrcsbrln/ng-movie",
-    live: "https://ngmovie.marcus-hartmann.net/",
-    image: "/images/projects/ngmovie.png",
   },
 ];

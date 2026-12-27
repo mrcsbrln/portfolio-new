@@ -6,16 +6,10 @@ import { projects, type Project, type Tech } from "@/lib/projects";
 import { ArrowUpRight } from "@/components/ui/arrow-up-right";
 import { LayoutGrid, type LayoutGridCard } from "@/components/ui/layout-grid";
 import {
-  IconAngular,
-  IconCSS,
-  IconFirebase,
-  IconHTML,
-  IconJavaScript,
   IconMistral,
   IconN8n,
   IconNextjs,
   IconPrisma,
-  IconRestAPI,
   IconSQLite,
   IconSupabase,
   IconTailwind,
@@ -31,16 +25,10 @@ const techIcons: Record<Tech, ComponentType<SVGProps<SVGSVGElement>>> = {
   SQLite: IconSQLite,
   Tailwind: IconTailwind,
   Prisma: IconPrisma,
-  Angular: IconAngular,
-  Firebase: IconFirebase,
-  JavaScript: IconJavaScript,
-  HTML: IconHTML,
-  CSS: IconCSS,
-  "REST API": IconRestAPI,
 };
 
-// Bento layout for 3 columns: 2+1 / 1+1+1 / 1+2
-const tileSpans = ["md:col-span-2", "", "", "", "", "", "lg:col-span-2"];
+// Bento layout: 2+1 / 1+2 for 3 columns, 2 / 1+1 / 2 for 2 columns
+const tileSpans = ["md:col-span-2", "", "", "md:col-span-2"];
 
 const linkClassName =
   "font-mono text-[0.625rem] tracking-widest uppercase text-neutral-300 hover:text-white transition-colors duration-200";

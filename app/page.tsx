@@ -9,14 +9,16 @@ import { ChatWidget } from "@/components/ui/chat-widget";
 export default function Home() {
   return (
     <>
-      <div id="hero">
-        <ParticleHero title="Marcus Hartmann" shockwave />
-      </div>
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <CertificatesSection />
-      <ContactSection />
+      <main>
+        <div id="hero">
+          <ParticleHero title="Marcus Hartmann" shockwave />
+        </div>
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <CertificatesSection />
+        <ContactSection />
+      </main>
       <ChatWidget />
     </>
   );

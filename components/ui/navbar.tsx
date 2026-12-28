@@ -104,15 +104,15 @@ export function Navbar() {
       <div className="relative mx-auto max-w-360 px-6 py-5">
         <nav className="flex items-center justify-between">
           {/* Logo */}
-          <Link
-            href="/"
-            aria-label="Marcus Hartmann, home"
-            className="flex items-baseline gap-0 group"
-          >
+          <Link href="/" className="flex items-baseline gap-0 group">
             <span className="font-mono text-base font-bold tracking-tight text-white select-none">
               MH
             </span>
-            <span className="font-mono text-base font-bold text-neutral-500 select-none animate-[cursor-blink_1.1s_step-end_infinite]">
+            <span className="sr-only"> – Marcus Hartmann, home</span>
+            <span
+              aria-hidden="true"
+              className="font-mono text-base font-bold text-neutral-400 select-none animate-[cursor-blink_1.1s_step-end_infinite]"
+            >
               _
             </span>
           </Link>
@@ -191,7 +191,8 @@ export function Navbar() {
           {/* Hamburger button — mobile only */}
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
             className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 text-white cursor-pointer"
           >
             <motion.span

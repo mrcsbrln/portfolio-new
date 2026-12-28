@@ -47,7 +47,10 @@ function CertificateRow({
 
   const content = (
     <>
-      <span className="font-mono text-xs text-neutral-600 transition-colors duration-300 group-hover:text-neutral-400 md:pt-0 pt-1">
+      <span
+        aria-hidden="true"
+        className="font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-200 md:pt-0 pt-1"
+      >
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -56,31 +59,36 @@ function CertificateRow({
           {certificate.title}
         </span>
         {certificate.detail && (
-          <span className="mt-1 block text-sm text-neutral-500">
+          <span className="mt-1 block text-sm text-neutral-400">
             {certificate.detail}
           </span>
         )}
         {/* Issuer and date move below the title on small screens */}
-        <span className="mt-2 flex flex-wrap gap-x-3 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-500 md:hidden">
+        <span className="mt-2 flex flex-wrap gap-x-3 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-400 md:hidden">
           <span>{certificate.issuer}</span>
-          <span className="text-neutral-700">/</span>
+          <span aria-hidden="true">/</span>
           <span>{certificate.date}</span>
         </span>
       </span>
 
-      <span className="hidden font-mono text-xs tracking-widest uppercase text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
+      <span className="hidden font-mono text-xs tracking-widest uppercase text-neutral-400 transition-colors duration-300 group-hover:text-neutral-200 md:block">
         {certificate.issuer}
       </span>
 
-      <span className="hidden font-mono text-xs text-neutral-500 transition-colors duration-300 group-hover:text-neutral-300 md:block">
+      <span className="hidden font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-200 md:block">
         {certificate.date}
       </span>
 
       <span
         aria-hidden="true"
-        className="justify-self-end pt-1 text-neutral-600 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white md:pt-0"
+        className="justify-self-end pt-1 text-neutral-400 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white md:pt-0"
       >
         <ArrowUpRight />
+      </span>
+      <span className="sr-only">
+        {isEmbeddable(certificate)
+          ? "– show certificate"
+          : "– open verification page in new tab"}
       </span>
 
       {/* Line growing along the bottom border on hover */}
@@ -95,7 +103,6 @@ function CertificateRow({
           ref={buttonRef}
           onClick={onOpen}
           aria-haspopup="dialog"
-          aria-label={`${certificate.title} – show certificate`}
           className={className}
         >
           {content}
@@ -105,7 +112,6 @@ function CertificateRow({
           href={certificate.src}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${certificate.title} – open verification page in new tab`}
           className={className}
         >
           {content}
@@ -165,7 +171,7 @@ export function CertificatesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 mb-6"
+          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-400 mb-6"
         >
           04 / Certificates
         </motion.p>
@@ -232,7 +238,7 @@ export function CertificatesSection() {
                     <p className="truncate text-sm md:text-base font-medium text-white">
                       {current.title}
                     </p>
-                    <p className="mt-0.5 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-500">
+                    <p className="mt-0.5 font-mono text-[0.625rem] tracking-widest uppercase text-neutral-400">
                       {current.issuer} · {current.date}
                     </p>
                   </div>

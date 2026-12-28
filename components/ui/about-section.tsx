@@ -13,7 +13,7 @@ export function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 mb-12"
+          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-400 mb-12"
         >
           01 / About
         </motion.p>
@@ -57,7 +57,7 @@ export function AboutSection() {
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-2">
                 Marcus Hartmann
               </h2>
-              <p className="font-mono text-sm text-neutral-500 tracking-wide">
+              <p className="font-mono text-sm text-neutral-400 tracking-wide">
                 Frontend Developer
               </p>
             </div>

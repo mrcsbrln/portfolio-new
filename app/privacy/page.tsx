@@ -6,9 +6,10 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="flex-1 mx-auto max-w-360 px-6 pt-32 pb-24">
+    <main lang="de" className="flex-1 mx-auto max-w-360 px-6 pt-32 pb-24">
       <Link
         href="/"
+        lang="en"
         className="inline-flex items-center gap-2 text-sm text-neutral-400
                    hover:text-white transition-colors duration-200 mb-10 group"
       >

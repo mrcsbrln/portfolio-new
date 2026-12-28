@@ -7,5 +7,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <ParticleNotFound />;
+  return (
+    <main>
+      <ParticleNotFound />
+    </main>
+  );
 }

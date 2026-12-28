@@ -36,6 +36,7 @@ export function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [bottomOffset, setBottomOffset] = useState(16);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const sessionId = useRef<string | null>(null);
 
   // Keep widget above the footer when it becomes visible
@@ -125,6 +126,12 @@ export function ChatWidget() {
 
   return (
     <div
+      lang="de"
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !isOpen) return;
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }}
       className="fixed right-4 sm:right-6 z-50 flex flex-col items-end gap-3"
       style={{ bottom: `${bottomOffset}px` }}
     >
@@ -144,12 +151,12 @@ export function ChatWidget() {
                 <p className="text-sm font-semibold text-[#fafafa]">
                   Ask my AI-Assistant
                 </p>
-                <p className="text-[10px] text-[#666] mt-0.5">● Bereit</p>
+                <p className="text-[10px] text-[#999] mt-0.5">● Bereit</p>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
                 aria-label="Chat schließen"
-                className="w-6 h-6 flex items-center justify-center rounded border border-[#2a2a2a] text-[#666] hover:text-[#aaa] transition-colors text-xs cursor-pointer"
+                className="w-6 h-6 flex items-center justify-center rounded border border-[#2a2a2a] text-[#999] hover:text-[#ccc] transition-colors text-xs cursor-pointer"
               >
                 ✕
               </button>
@@ -265,15 +272,18 @@ export function ChatWidget() {
                 }
                 disabled={isLoading}
                 maxLength={500}
+                name="chat-question"
+                aria-label="Frage an den KI-Assistenten"
                 placeholder="Frage stellen..."
-                className="flex-1 bg-[#1d1d1d] border border-[#262626] rounded-lg px-3 py-1.5 text-[16px] sm:text-xs text-[#ccc] placeholder-[#555] outline-none disabled:opacity-50"
+                className="flex-1 bg-[#1d1d1d] border border-[#262626] rounded-lg px-3 py-1.5 text-[16px] sm:text-xs text-[#ccc] placeholder-[#8a8a8a] outline-none disabled:opacity-50"
               />
               <button
                 onClick={() => handleSend()}
                 disabled={isLoading || input.trim().length === 0}
+                aria-label="Frage senden"
                 className="w-7 h-7 flex items-center justify-center bg-[#fafafa] rounded-lg text-[#0a0a0a] font-bold text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
               >
-                →
+                <span aria-hidden="true">→</span>
               </button>
             </div>
           </motion.div>
@@ -282,9 +292,11 @@ export function ChatWidget() {
 
       {/* FAB button */}
       <button
+        ref={toggleRef}
         onClick={() => setIsOpen((v) => !v)}
         className="w-12 h-12 rounded-full bg-[#fafafa] text-[#0a0a0a] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-        aria-label="Chat öffnen"
+        aria-label="Chat mit dem KI-Assistenten"
+        aria-expanded={isOpen}
       >
         <svg
           width="22"

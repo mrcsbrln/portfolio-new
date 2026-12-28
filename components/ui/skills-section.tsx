@@ -71,7 +71,7 @@ function SkillCard({ skill }: { skill: Skill }) {
           className="w-full h-full brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity duration-200"
         />
       </div>
-      <span className="font-mono text-[0.5625rem] tracking-widest uppercase text-center text-white/30 group-hover:text-white/70 transition-colors duration-200">
+      <span className="font-mono text-[0.5625rem] tracking-widest uppercase text-center text-neutral-400 group-hover:text-white transition-colors duration-200">
         {skill.name}
       </span>
     </motion.div>
@@ -88,7 +88,7 @@ export function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 mb-6"
+          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-400 mb-6"
         >
           02 / Skills
         </motion.p>
@@ -110,7 +110,7 @@ export function SkillsSection() {
             <div className="space-y-5">
               {/* Block 1 */}
               <div className="border-t border-white/10 pt-4">
-                <p className="font-mono text-base tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                <p className="font-mono text-base tracking-[0.18em] uppercase text-neutral-400 mb-2">
                   Core Stack & Frameworks
                 </p>
                 <div className="space-y-1.5 text-base text-neutral-400 leading-normal">
@@ -132,7 +132,7 @@ export function SkillsSection() {
 
               {/* Block 2 */}
               <div className="border-t border-white/10 pt-4">
-                <p className="font-mono text-base tracking-[0.18em] uppercase text-neutral-500 mb-2">
+                <p className="font-mono text-base tracking-[0.18em] uppercase text-neutral-400 mb-2">
                   AI & Automation Workflow
                 </p>
                 <div className="space-y-1.5 text-base text-neutral-400 leading-normal">

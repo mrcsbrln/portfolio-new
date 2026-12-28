@@ -78,7 +78,7 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 mb-10"
+          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-400 mb-10"
         >
           05 / Contact
         </motion.p>
@@ -98,7 +98,7 @@ export function ContactSection() {
             <p className="text-4xl font-medium text-neutral-400 mb-4">
               Got a problem to solve?
             </p>
-            <p className="text-md text-neutral-500 leading-relaxed mb-6">
+            <p className="text-md text-neutral-400 leading-relaxed mb-6">
               Contact me through this form. I am interested in hearing from you,
               knowing your ideas and contributing to your projects with my work.
             </p>
@@ -132,12 +132,18 @@ export function ContactSection() {
                 className="absolute -left-[9999px] h-0 w-0 opacity-0"
               />
               {/* Name */}
-              <div className="border-b border-neutral-700 pb-6 pt-0">
-                <label className="block text-base font-bold tracking-tight text-white mb-3">
+              <div className="border-b border-neutral-700 pb-6 pt-0 transition-[border-color,box-shadow] duration-200 focus-within:border-white focus-within:shadow-[0_1px_0_0_white]">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-base font-bold tracking-tight text-white mb-3"
+                >
                   What’s your name?
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   onBlur={() => touch("name")}
@@ -146,18 +152,24 @@ export function ContactSection() {
                       ? errors.name
                       : "Your name goes here"
                   }
-                  className={`w-full bg-transparent outline-none text-sm text-neutral-300 font-mono
-                    ${touched.name && errors.name ? "placeholder:text-red-400" : "placeholder:text-neutral-600"}`}
+                  className={`w-full bg-transparent outline-none text-sm text-white font-mono
+                    ${touched.name && errors.name ? "placeholder:text-red-400" : "placeholder:text-neutral-400"}`}
                 />
               </div>
 
               {/* Email */}
-              <div className="border-b border-neutral-700 py-6">
-                <label className="block text-base font-bold tracking-tight text-white mb-3">
+              <div className="border-b border-neutral-700 py-6 transition-[border-color,box-shadow] duration-200 focus-within:border-white focus-within:shadow-[0_1px_0_0_white]">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-base font-bold tracking-tight text-white mb-3"
+                >
                   What’s your email?
                 </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   onFocus={() => setEmailFocused(true)}
@@ -170,8 +182,8 @@ export function ContactSection() {
                       ? errors.email
                       : "your@email.com"
                   }
-                  className={`w-full bg-transparent outline-none text-sm text-neutral-300 font-mono
-                    ${touched.email && errors.email && !email ? "placeholder:text-red-400" : "placeholder:text-neutral-600"}`}
+                  className={`w-full bg-transparent outline-none text-sm text-white font-mono
+                    ${touched.email && errors.email && !email ? "placeholder:text-red-400" : "placeholder:text-neutral-400"}`}
                 />
               </div>
               <p className="font-mono text-[0.625rem] tracking-widest uppercase text-red-400 h-6 flex items-center">
@@ -181,11 +193,16 @@ export function ContactSection() {
               </p>
 
               {/* Message */}
-              <div className="border-b border-neutral-700 py-6">
-                <label className="block text-base font-bold tracking-tight text-white mb-3">
+              <div className="border-b border-neutral-700 py-6 transition-[border-color,box-shadow] duration-200 focus-within:border-white focus-within:shadow-[0_1px_0_0_white]">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-base font-bold tracking-tight text-white mb-3"
+                >
                   How can I help you?
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -199,8 +216,8 @@ export function ContactSection() {
                       ? errors.message
                       : "What do you need to develop?"
                   }
-                  className={`w-full bg-transparent outline-none text-sm text-neutral-300 font-mono resize-none
-                    ${touched.message && errors.message && !message ? "placeholder:text-red-400" : "placeholder:text-neutral-600"}`}
+                  className={`w-full bg-transparent outline-none text-sm text-white font-mono resize-none
+                    ${touched.message && errors.message && !message ? "placeholder:text-red-400" : "placeholder:text-neutral-400"}`}
                 />
               </div>
               <p className="font-mono text-[0.625rem] tracking-widest uppercase text-red-400 h-6 flex items-center">
@@ -215,14 +232,17 @@ export function ContactSection() {
                 <label className="flex items-start gap-3 cursor-pointer group">
                   <div className="relative mt-0.5 shrink-0">
                     <input
+                      name="privacy"
                       type="checkbox"
                       required
                       checked={privacy}
                       onChange={(e) => setPrivacy(e.target.checked)}
-                      className="sr-only"
+                      className="peer sr-only"
                     />
                     <div
                       className={`w-4 h-4 border transition-colors duration-200
+                        peer-focus-visible:ring-2 peer-focus-visible:ring-white
+                        peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-neutral-950
                         ${
                           privacy
                             ? "bg-white border-white"

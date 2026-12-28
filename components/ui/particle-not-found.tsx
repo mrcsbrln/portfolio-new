@@ -80,7 +80,7 @@ export function ParticleNotFound() {
         <p className="mt-3 max-w-full font-mono text-sm text-white break-all">
           {path || " "}
         </p>
-        <p className="mt-3 text-neutral-500">
+        <p className="mt-3 text-neutral-400">
           This path got lost in the noise.
         </p>
 
@@ -105,7 +105,7 @@ export function ParticleNotFound() {
         </div>
 
         {!fallback && (
-          <p className="mt-10 font-mono text-[0.65rem] tracking-widest uppercase text-neutral-600">
+          <p className="mt-10 font-mono text-[0.65rem] tracking-widest uppercase text-neutral-400">
             <span className="pointer-coarse:hidden">
               Move your cursor · click
             </span>

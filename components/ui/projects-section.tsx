@@ -168,7 +168,7 @@ function ProjectShowcase() {
                 >
                   <span
                     aria-hidden="true"
-                    className="font-mono text-xs text-neutral-500"
+                    className="font-mono text-xs text-neutral-400"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -255,7 +255,7 @@ export function ProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 mb-10"
+          className="font-mono text-xs tracking-[0.2em] uppercase text-neutral-400 mb-10"
         >
           03 / Projects
         </motion.p>

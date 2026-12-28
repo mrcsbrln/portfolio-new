@@ -6,7 +6,8 @@ export type Tech =
   | "Mistral AI"
   | "SQLite"
   | "Tailwind"
-  | "Prisma";
+  | "Prisma"
+  | "Stripe";
 
 export type Project = {
   name: string;
@@ -43,8 +44,8 @@ export const projects: Project[] = [
   {
     name: "E-Commerce",
     description:
-      "Fullstack E-commerce application built with NextJS, Typescript and Prisma ORM.",
-    tags: ["Next.js", "TypeScript", "Prisma"],
+      "Fullstack e-commerce application with Stripe checkout, built with Next.js, TypeScript and Prisma ORM.",
+    tags: ["Next.js", "TypeScript", "Prisma", "Stripe"],
     github: "https://github.com/mrcsbrln/next-ecommerce",
     live: "https://next-ecommerce.marcus-hartmann.net/",
     image: "/images/projects/ecommerce.png",

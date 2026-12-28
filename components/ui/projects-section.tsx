@@ -16,6 +16,7 @@ import {
   IconNextjs,
   IconPrisma,
   IconSQLite,
+  IconStripe,
   IconSupabase,
   IconTailwind,
   IconTypeScript,
@@ -31,6 +32,7 @@ const techIcons: Record<Tech, ComponentType<SVGProps<SVGSVGElement>>> = {
   SQLite: IconSQLite,
   Tailwind: IconTailwind,
   Prisma: IconPrisma,
+  Stripe: IconStripe,
 };
 
 function Screenshot({

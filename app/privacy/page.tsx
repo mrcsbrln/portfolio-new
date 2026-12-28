@@ -2,6 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Datenschutz | Marcus Hartmann",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

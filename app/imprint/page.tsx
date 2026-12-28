@@ -34,7 +34,7 @@ export default function ImprintPage() {
       </h1>
       <div className="text-sm text-neutral-400 space-y-6 max-w-2xl">
         <section className="space-y-1">
-          <h2 className="font-medium text-white">Angaben gemäß § 5 TMG</h2>
+          <h2 className="font-medium text-white">Angaben gemäß § 5 DDG</h2>
           <p>
             Marcus Hartmann
             <br />

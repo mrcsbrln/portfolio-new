@@ -70,9 +70,11 @@ export function ParticleHero({
         />
       )}
 
+      {/* Never hidden: this text is the LCP element, fading it in would delay
+          the LCP until hydration */}
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 8 }}
+        animate={{ y: 0 }}
         transition={
           prefersReducedMotion
             ? { duration: 0 }

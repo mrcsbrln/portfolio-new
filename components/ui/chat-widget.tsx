@@ -1,8 +1,16 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import ReactMarkdown from "react-markdown";
+import { lazy, Suspense, useState, useRef, useEffect } from "react";
+import type { Options } from "react-markdown";
 import { AnimatePresence, motion } from "framer-motion";
+
+// Only needed once the chat is open. If the chunk can't be loaded (e.g. right
+// after a deploy), show the plain text instead of failing the whole page.
+const ReactMarkdown = lazy(() =>
+  import("react-markdown").catch(() => ({
+    default: ({ children }: Options) => <>{children}</>,
+  })),
+);
 
 type Message = { id: string; role: "assistant" | "user"; content: string };
 
@@ -162,45 +170,47 @@ export function ChatWidget() {
                   }`}
                 >
                   {msg.role === "assistant" ? (
-                    <ReactMarkdown
-                      components={{
-                        p: ({ children }) => (
-                          <p className="mb-1 last:mb-0">{children}</p>
-                        ),
-                        strong: ({ children }) => (
-                          <strong className="font-semibold text-[#ccc]">
-                            {children}
-                          </strong>
-                        ),
-                        h3: ({ children }) => (
-                          <p className="font-semibold text-[#ccc] mt-2 mb-0.5">
-                            {children}
-                          </p>
-                        ),
-                        ul: ({ children }) => (
-                          <ul className="list-none pl-0 space-y-0.5">
-                            {children}
-                          </ul>
-                        ),
-                        li: ({ children }) => (
-                          <li className="before:content-['–'] before:mr-1.5 before:text-[#555]">
-                            {children}
-                          </li>
-                        ),
-                        a: ({ href, children }) => (
-                          <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[#ccc] underline underline-offset-2 decoration-[#555] hover:decoration-[#ccc] transition-colors"
-                          >
-                            {children}
-                          </a>
-                        ),
-                      }}
-                    >
-                      {msg.content}
-                    </ReactMarkdown>
+                    <Suspense fallback={msg.content}>
+                      <ReactMarkdown
+                        components={{
+                          p: ({ children }) => (
+                            <p className="mb-1 last:mb-0">{children}</p>
+                          ),
+                          strong: ({ children }) => (
+                            <strong className="font-semibold text-[#ccc]">
+                              {children}
+                            </strong>
+                          ),
+                          h3: ({ children }) => (
+                            <p className="font-semibold text-[#ccc] mt-2 mb-0.5">
+                              {children}
+                            </p>
+                          ),
+                          ul: ({ children }) => (
+                            <ul className="list-none pl-0 space-y-0.5">
+                              {children}
+                            </ul>
+                          ),
+                          li: ({ children }) => (
+                            <li className="before:content-['–'] before:mr-1.5 before:text-[#555]">
+                              {children}
+                            </li>
+                          ),
+                          a: ({ href, children }) => (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#ccc] underline underline-offset-2 decoration-[#555] hover:decoration-[#ccc] transition-colors"
+                            >
+                              {children}
+                            </a>
+                          ),
+                        }}
+                      >
+                        {msg.content}
+                      </ReactMarkdown>
+                    </Suspense>
                   ) : (
                     msg.content
                   )}

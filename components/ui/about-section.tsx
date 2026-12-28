@@ -38,8 +38,8 @@ export function AboutSection() {
                   alt="Marcus Hartmann"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
+                  // Square photo in a 4:5 frame: 1.25 × the frame width
+                  sizes="(min-width: 2880px) 840px, (min-width: 1920px) 29.2vw, (min-width: 496px) 560px, calc(125vw - 60px)"
                 />
               </div>
             </div>
